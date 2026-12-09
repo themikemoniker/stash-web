@@ -1,0 +1,74 @@
+:root { --bg: #101114; --panel: #1a1c21; --text: #ececf1; --muted: #9a9ca6; --line: #2c2f37; --accent: #8c7cf0; }
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f7f7f5; --panel: #fff; --text: #17181c; --muted: #5d606b; --line: #dedfe3; --accent: #5a48d0; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+a { color: inherit; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 2px; }
+nav a { padding: 8px; text-decoration: none; color: var(--muted); font-size: 14px; }
+nav a[aria-current] { color: var(--text); font-weight: 600; }
+main { max-width: 720px; margin: 0 auto; padding: 12px 16px 48px; }
+h1 { line-height: 1.2; margin: 12px 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 6px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; }
+.chips button { flex: none; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+.chips button[aria-pressed='true'] { border-color: var(--c, var(--accent)); box-shadow: inset 0 0 0 1px var(--c, var(--accent)); }
+
+.feed { height: calc(100dvh - 56px - 76px); overflow-y: auto; scroll-snap-type: y mandatory; }
+.feed .card { height: 100%; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: safe center; margin: 0; }
+.feed .card h2 { font-size: 1.75rem; }
+.feed .card .text { font-size: 1.15rem; }
+body[data-page='feed'] main { padding-bottom: 0; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--accent)); border-radius: 16px; padding: 24px; margin-bottom: 12px; }
+.tag { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--muted); border-left: 4px solid var(--c, var(--accent)); padding-left: 8px; margin: 8px 0; align-self: flex-start; }
+.source, .author, .note, .empty, footer { color: var(--muted); }
+.note { font-size: 14px; }
+.save, .button { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; text-decoration: none; display: inline-block; }
+.save { align-self: flex-start; font-size: 14px; }
+.save[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+.actions { display: flex; gap: 12px; align-items: center; }
+
+.books { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.books li { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 10px; }
+.books li[hidden] { display: none; }
+.books a { display: block; padding: 12px; text-decoration: none; height: 100%; }
+.books span { display: block; color: var(--muted); font-size: 14px; }
+.soon { opacity: .7; }
+summary { cursor: pointer; padding: 12px 0; }
+
+.ideas { padding-left: 1.4em; }
+.ideas li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ideas p { margin: 0 0 8px; }
+
+input[type='search'] { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+
+.sheet { border-top: 6px solid var(--c); }
+.sheet ol { padding-left: 1.4em; columns: 2 280px; column-gap: 36px; }
+.sheet li { break-inside: avoid; margin-bottom: 12px; }
+.sheet h2 { font-size: 1rem; margin-bottom: 2px; }
+.sheet li p { margin: 0; font-size: 15px; }
+.sheet footer { font-size: 13px; margin-top: 12px; }
+body[data-page='cheatsheet'] main { max-width: 900px; }
+
+@media (max-width: 420px) {
+  header { padding: 0 10px; }
+  .brand { font-size: 14px; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  :root { --bg: #fff; --panel: #fff; --text: #000; --muted: #444; --line: #ccc; }
+  header, .no-print { display: none; }
+  body { font-size: 10.5pt; }
+  main, body[data-page='cheatsheet'] main { max-width: none; padding: 0; }
+  .sheet { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet h1 { font-size: 20pt; margin: 6px 0 0; }
+  .sheet ol { columns: 2; column-gap: 8mm; }
+  .sheet li p { font-size: 10.5pt; }
+}
