@@ -34,7 +34,8 @@ function el(tag, attrs = {}, ...children) {
 function paintSave(button) {
   const saved = Boolean(loadDeck()[button.dataset.save]);
   button.setAttribute('aria-pressed', String(saved));
-  button.textContent = saved ? 'Saved ✓' : 'Save for review';
+  button.textContent = saved ? 'Saved' : 'Save';
+  button.setAttribute('aria-label', saved ? 'Saved for review' : 'Save for review');
 }
 function saveButton(id) {
   const button = el('button', { type: 'button', class: 'save', 'data-save': id });
@@ -64,11 +65,11 @@ function ideaCard({ catalog, bySlug }, idea, tag = 'article') {
   const book = bySlug.get(idea.book);
   const category = catalog.categories[book.cat];
   return el(tag, { class: 'card', style: `--c:${category.color}` },
-    el('p', { class: 'tag' }, category.name),
     el('h2', {}, idea.h),
     el('p', { class: 'text' }, idea.t),
-    el('p', { class: 'source' }, el('a', { href: `${root}books/${book.slug}/` }, `${book.title} · ${book.author}`)),
-    saveButton(idea.id));
+    el('div', { class: 'imprint' },
+      el('p', { class: 'source' }, el('a', { href: `${root}books/${book.slug}/` }, book.title), `${book.author} · ${category.name}`),
+      saveButton(idea.id)));
 }
 
 function shuffle(list) {
@@ -129,7 +130,7 @@ async function searchPage() {
     }
     if (found.books.length) {
       results.append(el('h2', {}, `Books (${found.books.length})`), el('ul', { class: 'books' }, ...found.books.map((b) =>
-        el('li', { style: `--c:${data.catalog.categories[b.cat].color}` },
+        el('li', { class: b.ready ? `cover v${b.cat % 4}` : 'cover stub', style: `--c:${data.catalog.categories[b.cat].color}` },
           el('a', { href: `${root}books/${b.slug}/` }, el('strong', {}, b.title), el('span', {}, b.ready ? b.author : `${b.author} · coming soon`))))));
     }
     if (found.ideas.length) {
@@ -177,10 +178,10 @@ async function review() {
     box.replaceChildren(
       el('p', {}, `${waiting.length} due · ${saved.length} saved`),
       el('article', { class: 'card', style: `--c:${data.catalog.categories[book.cat].color}` },
-        el('p', { class: 'tag' }, `${book.title} · ${book.author}`),
         el('h2', {}, idea.h),
         el('p', {}, 'What does this idea mean?'),
-        reveal, answer));
+        reveal, answer,
+        el('p', { class: 'source' }, el('a', { href: `${root}books/${book.slug}/` }, book.title), book.author)));
   }
   next();
 }

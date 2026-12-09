@@ -17,6 +17,7 @@ function layout({ title, root, page, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
+<link rel="preload" href="${root}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <title>${esc(title)}</title>
 <link rel="stylesheet" href="${root}styles.css">
 <link rel="icon" href="data:,">
@@ -49,8 +50,8 @@ export const feedPage = ({ categories }) =>
   });
 
 export function libraryPage({ categories, books }) {
-  const row = (b) =>
-    `<li data-cat="${b.cat}" style="--c:${esc(categories[b.cat].color)}"><a href="${b.slug}/"><strong>${esc(b.title)}</strong><span>${esc(b.author)}</span></a></li>`;
+  const row = (b, i) =>
+    `<li class="cover v${i % 4}" data-cat="${b.cat}" style="--c:${esc(categories[b.cat].color)}"><a href="${b.slug}/"><strong>${esc(b.title)}</strong><span>${esc(b.author)}</span></a></li>`;
   const ready = books.filter((b) => b.ready);
   const soon = books.filter((b) => !b.ready);
   return layout({
@@ -65,15 +66,16 @@ ${chips(categories)}
 }
 
 const heading = (book, category) =>
-  `<p class="tag" style="--c:${esc(category.color)}">${esc(category.name)}</p>
+  `<div class="jacket" style="--c:${esc(category.color)}">
 <h1>${esc(book.title)}</h1>
-<p class="author">${esc(book.author)}</p>
+<p class="byline"><span class="author">${esc(book.author)}</span><span>${esc(category.name)}</span></p>
+</div>
 ${book.note ? `<p class="note">${esc(book.note)}</p>` : ''}`;
 
 export function bookPage(book, category, ideas) {
   const body = book.ready
     ? `<p><a class="button" href="cheatsheet/">One-page cheatsheet</a></p>
-<ol class="ideas">
+<ol class="ideas" style="--c:${esc(category.color)}">
 ${ideas.map((i) => `<li><h2>${esc(i.h)}</h2><p>${esc(i.t)}</p><button type="button" class="save" data-save="${esc(i.id)}" aria-pressed="false">Save for review</button></li>`).join('\n')}
 </ol>`
     : `<p class="empty">The summary for this book is not written yet.</p>`;

@@ -33,6 +33,13 @@ The build did not wait for answers. Each open question has a default. Change any
 - No idea shares a run of 6 words with upstream `ideas.tsv` (`scripts/check-originality.js`).
 - No person has checked the summaries against the books.
 
+## Visual design
+
+- Redesigned with the written guidance of [Impeccable](https://github.com/pbakaus/impeccable). Its binary tooling was not run.
+- Idea: a shelf of paperbacks. Each category colour is a solid book jacket with one dark ink.
+- Fonts: Bricolage Grotesque (headings) and Source Serif 4 (reading), self-hosted, SIL Open Font License.
+- Dark or light follows the device setting. Jacket colours are the same in both.
+
 ## Technical
 
 - Plain JavaScript (ES modules), no dependencies, Node's built-in test runner.

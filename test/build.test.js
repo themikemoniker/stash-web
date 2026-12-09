@@ -31,7 +31,7 @@ test('builds the real data into a complete site', async (t) => {
   assert.equal(ready.length, 55);
   assert.equal(ideas.length, 550);
   assert.equal(catalog.books[0].slug, 'atomic-habits');
-  for (const p of ['index.html', 'books/index.html', 'search/index.html', 'review/index.html', 'app.js', 'styles.css', 'lib/search.js', 'lib/srs.js']) {
+  for (const p of ['index.html', 'books/index.html', 'search/index.html', 'review/index.html', 'app.js', 'styles.css', 'lib/search.js', 'lib/srs.js', 'fonts/bricolage.woff2', 'fonts/source-serif.woff2']) {
     await read(p);
   }
   for (const b of ready) {
