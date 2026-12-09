@@ -9,7 +9,7 @@ The build did not wait for answers. Each open question has a default. Change any
 | 1 | Site name and branding? | "Stash Web". Dark theme, category colours from upstream. |
 | 2 | Custom domain? | None. GitHub Pages project URL. |
 | 3 | Quiz / spaced repetition in v1 or v1.1? | In v1, as a small Leitner review page (about 100 lines). |
-| 4 | How to sequence the other 180 books? | By category, largest first: Business, Philosophy, Psychology, Money, then the rest. |
+| 4 | How to sequence the other 180 books? | By category, largest first: Business (27 left), Philosophy (19), Money (16), Psychology (13), then the rest. |
 | 5 | Licence for the summary text? | None granted yet. `LICENSE` (MIT) covers the code. Decide if the text should be CC BY, CC BY-NC, or reserved. |
 
 ## Content

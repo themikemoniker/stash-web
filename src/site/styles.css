@@ -57,8 +57,10 @@ input[type='search'] { width: 100%; background: var(--panel); border: 1px solid 
 body[data-page='cheatsheet'] main { max-width: 900px; }
 
 @media (max-width: 420px) {
-  header { padding: 0 10px; }
-  .brand { font-size: 14px; }
+  header { padding: 0 10px; flex-wrap: nowrap; }
+  .brand { font-size: 14px; white-space: nowrap; }
+  nav { gap: 0; }
+  nav a { padding: 8px 5px; font-size: 13px; }
 }
 
 @media print {
