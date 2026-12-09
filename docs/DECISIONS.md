@@ -1,0 +1,34 @@
+# Decisions
+
+The build did not wait for answers. Each open question has a default. Change any of them.
+
+## Open questions for Jordan
+
+| # | Question | Default used in v1 |
+|---|----------|--------------------|
+| 1 | Site name and branding? | "Stash Web". Dark theme, category colours from upstream. |
+| 2 | Custom domain? | None. GitHub Pages project URL. |
+| 3 | Quiz / spaced repetition in v1 or v1.1? | In v1, as a small Leitner review page (about 100 lines). |
+| 4 | How to sequence the other 180 books? | By category, largest first: Business, Philosophy, Psychology, Money, then the rest. |
+| 5 | Licence for the summary text? | None granted yet. `LICENSE` (MIT) covers the code. Decide if the text should be CC BY, CC BY-NC, or reserved. |
+
+## Content
+
+- Idea text is written new for this project. Upstream `ideas.tsv` is **not** imported.
+- Only the upstream catalogue (titles, authors, categories) is reused.
+- No Deepstash content is scraped or copied.
+- Ideas are paraphrases. The site does not present them as quotations.
+- A book with no `data/ideas/<slug>.tsv` file ships as a stub page with no summary text.
+- *Conversation* (Van Edwards, October 2026) is summarised from the author's book page
+  (scienceofpeople.com/conversation) and a published interview about the book, not from the full text.
+  Its pages say so.
+- *Dopamine Detox* is by Thibaut Meurisse. It is a different book from *Dopamine Nation* (Lembke), which is in the catalogue.
+
+## Technical
+
+- Plain JavaScript (ES modules), no dependencies, Node's built-in test runner.
+- No Rust. The data is a few hundred kilobytes, so a Node build step is enough.
+- TSV in `data/` is what people edit. The build turns it into JSON, which is what the site reads.
+- Every book gets its own static HTML page and cheatsheet page. They are linkable and work without JavaScript.
+- Feed, search and review use JavaScript and read the JSON.
+- All links are relative, so the site works at any base path.
