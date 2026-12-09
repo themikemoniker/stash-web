@@ -24,6 +24,15 @@ The build did not wait for answers. Each open question has a default. Change any
   Its pages say so.
 - *Dopamine Detox* is by Thibaut Meurisse. It is a different book from *Dopamine Nation* (Lembke), which is in the catalogue.
 
+## How the text was checked
+
+- A second AI agent reviewed all 550 ideas. It found no factual errors and six minor wording or precision problems, now fixed.
+- It checked most books from memory only. *Conversation* was checked against its two sources.
+  *Dopamine Detox*, *Can't Hurt Me*, *The Toyota Way*, *Stolen Focus*, *Ikigai* and
+  *The Art of Thinking Clearly* were partly checked online.
+- No idea shares a run of 6 words with upstream `ideas.tsv` (`scripts/check-originality.js`).
+- No person has checked the summaries against the books.
+
 ## Technical
 
 - Plain JavaScript (ES modules), no dependencies, Node's built-in test runner.
